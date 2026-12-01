@@ -116,7 +116,7 @@ const MENSAJE = "¡Hola Gazebos Platense! Quiero consultar por el alquiler de un
   safe(() => {
     const box = $("#lightbox");
     const img = $("img", box);
-    $$(".shot").forEach((b) => b.addEventListener("click", () => {
+    $$("button.shot").forEach((b) => b.addEventListener("click", () => {
       img.src = b.dataset.full;
       img.alt = $("img", b).alt;
       box.showModal();
@@ -124,6 +124,18 @@ const MENSAJE = "¡Hola Gazebos Platense! Quiero consultar por el alquiler de un
     }));
     box.addEventListener("click", (e) => { if (e.target === box || e.target.closest(".lightbox__close")) box.close(); });
     box.addEventListener("close", () => lenis && lenis.start());
+  });
+
+  /* ---------- Videos: se reproducen solo cuando están en pantalla ---------- */
+  safe(() => {
+    const vids = $$("video[data-autoplay]");
+    if (RM) { vids.forEach((v) => { v.controls = true; v.preload = "metadata"; }); return; }
+    const io = new IntersectionObserver((ens) => ens.forEach((en) => {
+      const v = en.target;
+      if (en.isIntersecting) { const p = v.play(); if (p) p.catch(() => { v.controls = true; }); }
+      else v.pause();
+    }), { threshold: 0.25 });
+    vids.forEach((v) => io.observe(v));
   });
 
   if (!anim) return;
@@ -227,8 +239,7 @@ const MENSAJE = "¡Hola Gazebos Platense! Quiero consultar por el alquiler de un
   gsap.from(".ideal__list li", { x: -40, opacity: 0, duration: 0.9, stagger: 0.08, ease: "expo.out", scrollTrigger: { trigger: ".ideal", start: "top 80%", once: true } });
 
   /* ---------- Cómo funciona ---------- */
-  gsap.from(".step", { y: 90, opacity: 0, duration: 1.2, stagger: 0.14, ease: "expo.out", scrollTrigger: { trigger: ".steps__list", start: "top 85%", once: true } });
-  gsap.fromTo(".steps__line span", { scaleX: 0 }, { scaleX: 1, ease: "none", scrollTrigger: { trigger: ".steps", start: "top 60%", end: "bottom 70%", scrub: true } });
+  gsap.from(".step", { x: -60, opacity: 0, duration: 1.2, stagger: 0.14, ease: "expo.out", scrollTrigger: { trigger: ".steps__list", start: "top 85%", once: true } });
 
   /* ---------- Galería ---------- */
   gsap.from(".shot", {
