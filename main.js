@@ -1,6 +1,6 @@
 // ===== CONFIGURACIÓN =====
 // Poné acá tu número de WhatsApp con código de país, sin + ni espacios (ej: 549221XXXXXXX).
-const WHATSAPP = "5492210000000";
+const WHATSAPP = "5492215236489";
 const MENSAJE = "¡Hola Gazebos Platense! Quiero consultar por el alquiler de un gazebo 3x3.";
 
 // Todos los botones con data-wa abren WhatsApp con el mensaje precargado
