@@ -1,6 +1,6 @@
 /* Gazebos Platense — paleta y tipografías de la guía de marca */
 :root{
-  --white:#FFFFFF; --black:#0A0A0A; --red:#FF1E1E; --red-d:#E01010; --grey:#8A8A8A;
+  --white:#FFFFFF; --black:#0A0A0A; --red:#FF1E1E; --red-d:#E01010; --red-ui:#E00F0F; --red-ink:#D90D0D; --grey:#8A8A8A;
   --line:#E6E6E6; --soft:#F4F4F2;
   --f-head:"Montserrat",system-ui,sans-serif; --f-body:"Inter",system-ui,sans-serif; --f-script:"Permanent Marker",cursive;
   --wrap:1200px; --gut:clamp(16px,4vw,40px); --r:8px;
@@ -18,8 +18,8 @@ a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit}
 .wrap{width:100%;max-width:calc(var(--wrap) + 2*var(--gut));margin-inline:auto;padding-inline:var(--gut)}
 .i{width:1.2em;height:1.2em;flex:none}
-.skip{position:absolute;left:-999px;top:8px;z-index:200;background:var(--red);color:#fff;padding:10px 16px;border-radius:var(--r)}
-.skip:focus{left:16px}
+.skip{position:fixed;left:16px;top:8px;transform:translateY(-160%);transition:transform .2s;z-index:200;background:var(--red);color:#fff;padding:10px 16px;border-radius:var(--r)}
+.skip:focus{transform:none}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
 ::selection{background:var(--red);color:#fff}
 
@@ -27,7 +27,12 @@ button{font:inherit;color:inherit}
 .loader{position:fixed;inset:0;z-index:150;background:var(--black);color:#fff;display:none;place-items:center}
 .js .loader{display:grid}
 .no-intro .loader,.loader.is-done{display:none}
-.js .hero__copy,.js .hero__feats{visibility:hidden}
+/* si los scripts no cargan, el contenido aparece igual a los 4 segundos */
+.js .hero__copy,.js .hero__feats{visibility:hidden;animation:show-anyway 0s 4s forwards}
+.js .loader{animation:hide-anyway 0s 5s forwards}
+@keyframes show-anyway{to{visibility:visible}}
+@keyframes hide-anyway{to{visibility:hidden;pointer-events:none}}
+
 .split-line{padding-bottom:.06em;margin-bottom:-.06em}
 .loader__mark{display:grid;justify-items:center;line-height:1}
 .loader__roof{width:120px;height:30px;overflow:visible}
@@ -55,16 +60,17 @@ button{font:inherit;color:inherit}
 .btn:hover::before{transform:none}
 .btn:active{scale:.97}
 .btn .i{transition:transform .35s var(--ease)} .btn:hover .i{transform:translateX(4px)}
-.btn--red{background:var(--red);color:#fff} .btn--red::before{background:var(--black)}
+.btn--red{background:var(--red-ui);color:#fff} .btn--red::before{background:var(--black)}
 .btn--ghost{border-color:#fff;color:#fff} .btn--ghost::before{background:#fff} .btn--ghost:hover{color:var(--black)}
 .btn--sm{min-height:44px;font-size:14px;padding:0 1.25em}
 .btn--xl{min-height:64px;font-size:18px;padding:0 2em}
 .btn--xl .i{width:26px;height:26px}
 .close .btn--red::before{background:#fff}
 .close .btn--red:hover{color:var(--black)}
-.kicker{font:700 13px/1.2 var(--f-head);letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:14px}
-.hero__kicker{display:inline-block;background:var(--red);color:#fff;padding:8px 12px;border-radius:4px;margin-bottom:20px}
-.link-under{display:inline-flex;align-items:center;gap:.5em;font-weight:600;position:relative;padding:6px 0}
+.kicker{font:700 13px/1.2 var(--f-head);letter-spacing:.1em;text-transform:uppercase;color:var(--red-ink);margin-bottom:14px}
+.steps .kicker,.hero .kicker{color:var(--red)}
+.hero__kicker{display:inline-block;background:var(--red-ui);color:#fff !important;padding:8px 12px;border-radius:4px;margin-bottom:20px}
+.link-under{display:inline-flex;align-items:center;gap:.5em;font-weight:600;position:relative;min-height:44px;padding:6px 0}
 .link-under::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--red);transform:scaleX(.25);transform-origin:left;transition:transform .45s var(--ease)}
 .link-under:hover::after{transform:scaleX(1)}
 
@@ -109,6 +115,7 @@ button{font:inherit;color:inherit}
 .hero__feats{list-style:none;padding:0;display:grid;gap:22px;font-size:14px;line-height:1.35}
 .hero__feats li{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:14px;background:rgba(10,10,10,.45);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12)}
 .hero__feats .i{width:28px;height:28px;color:#fff}
+.hero__scroll:focus-visible{outline:3px solid #fff;outline-offset:4px}
 .hero__scroll{position:absolute;z-index:2;left:50%;bottom:28px;width:26px;height:42px;margin-left:-13px;border:2px solid rgba(255,255,255,.7);border-radius:14px}
 .hero__scroll span{position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:wheel 1.8s var(--ease) infinite}
 @keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
@@ -191,7 +198,7 @@ button{font:inherit;color:inherit}
 .lightbox[open]{animation:pop .5s var(--ease)}
 @keyframes pop{from{opacity:0;transform:scale(.94)}}
 .lightbox img{max-height:86vh;width:auto;border-radius:10px}
-.lightbox__close{position:absolute;top:-14px;right:-14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--black);font-size:26px;cursor:pointer}
+.lightbox__close{position:absolute;top:10px;right:10px;box-shadow:0 2px 10px rgba(0,0,0,.35);width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--black);font-size:26px;cursor:pointer}
 
 /* ---------- FAQ ---------- */
 .faq{padding-block:112px}
@@ -206,7 +213,7 @@ button{font:inherit;color:inherit}
 .faq summary i::before,.faq summary i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;margin:-1px 0 0 -6px;background:currentColor}
 .faq summary i::after{transform:rotate(90deg)}
 .faq details[open] summary i{transform:rotate(135deg);background:var(--red);border-color:var(--red);color:#fff}
-.faq summary:hover{color:var(--red)}
+.faq summary:hover{color:var(--red-ink)}
 .faq__a{overflow:hidden}
 .faq__a p{padding:0 4px 24px;color:#444;font-size:16px;max-width:60ch}
 
@@ -225,8 +232,8 @@ button{font:inherit;color:inherit}
 .footer .logo__name{font-size:28px}
 .footer .logo__sub{font-size:11px}
 .footer__tag{margin-top:18px;font:700 12px/1 var(--f-head);text-transform:uppercase;letter-spacing:.04em}
-.footer__nav{display:grid;gap:10px;font-size:14px;padding-left:32px;border-left:1px solid #2a2a2a}
-.footer__nav a{color:#ccc;transition:color .2s,transform .3s var(--ease);width:max-content} .footer__nav a:hover{color:var(--red);transform:translateX(4px)}
+.footer__nav{display:grid;gap:0;font-size:14px;padding-left:32px;border-left:1px solid #2a2a2a}
+.footer__nav a{display:flex;align-items:center;min-height:36px;color:#ccc;transition:color .2s,transform .3s var(--ease);width:max-content} .footer__nav a:hover{color:var(--red);transform:translateX(4px)}
 .footer__cta{padding-left:32px;border-left:1px solid #2a2a2a}
 .footer__wa{display:flex;gap:14px;align-items:center;margin-bottom:18px;font-size:14px;color:#ccc}
 .footer__wa strong{color:#fff}
@@ -267,6 +274,8 @@ button{font:inherit;color:inherit}
   .hero::before{background:linear-gradient(180deg,rgba(10,10,10,.45),rgba(10,10,10,.35) 35%,rgba(10,10,10,.88))}
   .hero__bg{object-position:72% 50%}
   .hero__feats{display:none}
+  .hero__scroll{display:none}
+  .footer__nav a{min-height:44px}
   .perks__in{grid-template-columns:1fr;padding-block:16px}
   .perks__in>*{display:flex;align-items:center;gap:16px;text-align:left;padding:18px 0}
   .perks__in>*+*{border-left:0;border-top:1px solid var(--line)}

@@ -71,6 +71,7 @@ const MENSAJE = "¡Hola Gazebos Platense! Quiero consultar por el alquiler de un
       if (lenis) lenis.scrollTo(el, { offset: el.id === "inicio" ? 0 : -60, duration: 1.4 });
       else el.scrollIntoView({ behavior: RM ? "auto" : "smooth" });
       history.replaceState(null, "", hash);
+      if (a.classList.contains("skip")) el.focus({ preventScroll: true });
     }, wasOpen ? 300 : 0);
   });
 
@@ -239,7 +240,7 @@ const MENSAJE = "¡Hola Gazebos Platense! Quiero consultar por el alquiler de un
   gsap.from(".ideal__list li", { x: -40, opacity: 0, duration: 0.9, stagger: 0.08, ease: "expo.out", scrollTrigger: { trigger: ".ideal", start: "top 80%", once: true } });
 
   /* ---------- Cómo funciona ---------- */
-  gsap.from(".step", { x: -60, opacity: 0, duration: 1.2, stagger: 0.14, ease: "expo.out", scrollTrigger: { trigger: ".steps__list", start: "top 85%", once: true } });
+  gsap.from(".step", { y: 60, opacity: 0, duration: 1.2, stagger: 0.14, ease: "expo.out", scrollTrigger: { trigger: ".steps__list", start: "top 85%", once: true } });
 
   /* ---------- Galería ---------- */
   gsap.from(".shot", {
