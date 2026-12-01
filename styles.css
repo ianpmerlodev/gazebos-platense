@@ -306,3 +306,13 @@ button{font:inherit;color:inherit}
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto!important}
 }
+
+/* ---------- Crédito del desarrollador ---------- */
+.credit{display:flex;justify-content:center;padding-bottom:28px}
+.credit__badge{display:inline-flex;align-items:center;gap:14px;padding:12px 22px 12px 14px;background:#fff;color:var(--black);border-radius:16px;box-shadow:0 4px 18px rgba(0,0,0,.25);transition:transform .4s var(--ease),box-shadow .4s}
+.credit__badge:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.credit__icon{width:32px;height:32px;flex:none}
+.credit__text{display:grid;line-height:1.15}
+.credit__text small{font:600 10.5px/1.2 var(--f-body);letter-spacing:.2em;text-transform:uppercase;color:#777}
+.credit__text strong{font:800 17px/1.2 var(--f-head);letter-spacing:-.005em}
+@media (max-width:560px){.credit{padding-bottom:96px}}
