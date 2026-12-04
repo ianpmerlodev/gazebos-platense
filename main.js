@@ -248,11 +248,6 @@ const MENSAJE = "¡Hola Gazebos Platense! Quiero consultar por el alquiler de un
     scrollTrigger: { trigger: ".gallery__grid", start: "top 85%", once: true },
     onComplete() { gsap.set(".shot", { clearProps: "clipPath" }); },
   });
-  ScrollTrigger.matchMedia({
-    "(min-width: 1025px)": () => {
-      gsap.fromTo("[data-drift]", { x: 0 }, { x: () => -(innerWidth * 0.18), ease: "none", scrollTrigger: { trigger: ".gallery", start: "top bottom", end: "bottom top", scrub: true } });
-    },
-  });
 
   /* ---------- Cierre ---------- */
   gsap.from(".close .btn--xl", { scale: 0.6, opacity: 0, duration: 1.2, ease: "elastic.out(1,.6)", scrollTrigger: { trigger: ".close", start: "top 70%", once: true } });
